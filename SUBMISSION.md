@@ -4,6 +4,7 @@
 
 What assumptions did you make about the task, if any?
 I assumed that the review data coming from the sources contain consistent structure with fields like title, author, date, review_date , source_url and body.
+I used the mock fetcher instead of the amazon scraping . The mock fetcher also simulates the realistic delay,failure and fixed data.
 
 # What you built
 
@@ -24,6 +25,8 @@ What tools and technologies did you use to build this?
 Next.js (App Router) – for building the frontend and app structure
 Next.js API Routes – for handling backend logic and REST APIs
 Tailwind CSS & shadcn/ui - for styling and ready made component respectively
+PostgreSQL - database
+Docker / Docker Compose - for local DB setup
 
 # AI tools used
 
