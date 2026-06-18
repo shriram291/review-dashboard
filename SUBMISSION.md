@@ -1,22 +1,43 @@
 **Note: this file must be entirely hand-typed by you. Do not generate or edit it with any AI tool. Any SUBMISSION.md containing AI-generated content will be voided.**
 
 # Assumptions
-What assumptions did you make about the task, if any?
+There will be a API that will give all reviews or a web scrapper already present.
+REviews are deduplicateed using "author + review date + product name"
+Sentinment analysis is optional (Needs gemini api key)
 
 # What you built
-Explain what you built, your key decisions, and the trade-offs you made.
+A full stack review dashboard
+Reviews are stored in PostgreSQL and shown through a REST API.
+The UI shows the latest reviews in a card layout with infinite scroll, dark/light mode, and an optional "Analyze Sentiment" button.
+Docker Compose runs the app and database together with auto migration and seeding.
 
 # Tools & tech stack
-What tools and technologies did you use to build this?
+Next.js
+TypeScript
+PostgreSQL
+Google Gemini
+Docker Compose
 
 # AI tools used
-Which AI tools did you use, and for which parts of the work? what models did you use?
+Cursor with opus 4.6 model for planning & building the product.
 
 # Representative prompts
-Share 3–5 of your most useful prompts, and briefly explain what each one accomplished.
+"Plan the review dashboard with Prisma, Docker, and Gemini sentiment analysis."
+"Ask doubt, don't assume"
+"Why is sentiment analysis returning analyzed: 0?"
 
 # Catching AI mistakes
-Where did AI get something wrong, and how did you catch and correct it?
+npm install failed because of VPN
+Gemini hit free-tier rate limits, so batch size and retry logic were adjusted
 
 # AI reliance & cost (optional)
-Roughly how heavily did you rely on AI? How many tokens did you spend? If you used the API directly and tracked token usage or cost, share it here.
+Cache Read
+1,106,440
+Cache Write
+12,263
+Input
+10
+Output
+4,758
+Total
+1,123,471

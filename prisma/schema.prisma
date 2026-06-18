@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  title       String
+  body        String
+  rating      Int
+  author      String
+  reviewDate  DateTime
+  source      String
+  productName String
+  sentiment   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([author, reviewDate, productName])
+  @@index([reviewDate(sort: Desc)])
+  @@index([rating])
+  @@map("reviews")
+}
