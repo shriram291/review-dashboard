@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ProductSource {
+  id            String   @id @default(cuid())
+  name          String
+  source        String
+  url           String   @unique
+  lastFetchedAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  reviews       Review[]
+  ingestionRuns IngestionRun[]
+}
+
+model Review {
+  id              String   @id @default(cuid())
+  productSourceId String
+  source          String
+  sourceUrl       String
+  productUrl      String
+  externalId      String?
+  dedupeKey       String   @unique
+  rating          Float
+  title           String?
+  body            String
+  author          String
+  reviewDate      DateTime
+  fetchedAt       DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  productSource ProductSource @relation(fields: [productSourceId], references: [id], onDelete: Cascade)
+
+  @@index([reviewDate, fetchedAt])
+  @@index([source, productUrl])
+}
+
+model IngestionRun {
+  id              String    @id @default(cuid())
+  productSourceId String
+  source          String
+  status          String
+  fetchedCount    Int       @default(0)
+  insertedCount   Int       @default(0)
+  duplicateCount  Int       @default(0)
+  errorMessage    String?
+  startedAt       DateTime  @default(now())
+  finishedAt      DateTime?
+
+  productSource ProductSource @relation(fields: [productSourceId], references: [id], onDelete: Cascade)
+
+  @@index([startedAt])
+}
