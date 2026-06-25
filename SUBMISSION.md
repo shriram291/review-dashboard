@@ -72,5 +72,5 @@ Share 3–5 of your most useful prompts, and briefly explain what each one accom
 
 # Catching AI mistakes
 Where did AI get something wrong, and how did you catch and correct it?
-I initially, like AI, was considering Docker, Looker, Postgres, but then I clarified, saying that we will use SuperVis PostgreSQL and that DPI use Also, Prisma v7 caused the schema configuration issue, so I pinned it, saying that we need to use v6. Also, there were things like it was again and again running into the loop for the Docker DB, but instead we used superbase. The Docker verification failed because Docker Desktop was not running.Also gave clear instructions on the first hand itself that you need not to touch the submission.md file 
+initially, like AI, was considering Docker local Postgres, but then I clarified, saying that we will use Supabase PostgreSQL and that Also, Prisma v7 caused the schema configuration issue, so I pinned it, saying that we need to use v6. Also, there were things like it was again and again running into the loop for the Docker DB, but instead we used superbase. The Docker verification failed because Docker Desktop was not running.Also gave clear instructions on the first hand itself that you need not to touch the submission.md file 
 
