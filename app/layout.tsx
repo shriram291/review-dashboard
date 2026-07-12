@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AliveCor Device Review Dashboard",
+  title: "AliveCore Device Review Dashboard",
   description:
     "An internal review dashboard to monitor customer ratings, complaints, and feedback for KardiaMobile cardiac devices.",
 };

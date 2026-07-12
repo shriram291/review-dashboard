@@ -25,7 +25,7 @@ export default function DashboardPage() {
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-bold tracking-tight text-foreground flex items-center gap-1.5">
-                AliveCor Review Dash
+                AliveCore Review Dash
               </span>
               <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
                 KardiaMobile Analytics

@@ -1,6 +1,6 @@
 # Self-Correcting AI Review Analyzer (LangGraph & DeepSeek)
 
-This document details the architecture, configuration, and implementation of the AI classification layer used in the AliveCor Review Dashboard.
+This document details the architecture, configuration, and implementation of the AI classification layer used in the AliveCore Review Dashboard.
 
 ---
 

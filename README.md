@@ -1,6 +1,6 @@
-# AliveCor Review Dash
+# AliveCore Review Dash
 
-A full-stack Next.js 16 application designed to monitor customer feedback, star ratings, and sentiment for AliveCor's devices (KardiaMobile Single Lead, KardiaMobile 6L, and KardiaMobile Card). 
+A full-stack Next.js 16 application designed to monitor customer feedback, star ratings, and sentiment for AliveCore's devices (KardiaMobile Single Lead, KardiaMobile 6L, and KardiaMobile Card). 
 
 This dashboard scrapes recent reviews from Amazon India, stores them securely in a PostgreSQL database with automatic deduplication, and displays dynamic analytics and a searchable/filterable listing.
 
