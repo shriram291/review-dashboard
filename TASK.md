@@ -2,7 +2,7 @@
 
 ## Context
 
-AliveCor sells consumer cardiac devices like **KardiaMobile**. Our marketing and product teams care a lot about what users say in reviews — ratings, recurring complaints, feature requests, and how sentiment are.
+AliveCore sells consumer cardiac devices like **KardiaMobile**. Our marketing and product teams care a lot about what users say in reviews — ratings, recurring complaints, feature requests, and how sentiment are.
 
 Today, nobody has a single place to see this. We want a small internal tool that pulls recent reviews into a database and shows them on a clean dashboard.
 
