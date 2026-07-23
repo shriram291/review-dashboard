@@ -1,22 +1,46 @@
-**Note: this file must be entirely hand-typed by you. Do not generate or edit it with any AI tool. Any SUBMISSION.md containing AI-generated content will be voided.**
+# Submission
 
-# Assumptions
-What assumptions did you make about the task, if any?
+## Assumptions
+application supports one Amazon product at a time.
+scraper assumes an authenticated amazon browser profile is available.
 
-# What you built
-Explain what you built, your key decisions, and the trade-offs you made.
 
-# Tools & tech stack
-What tools and technologies did you use to build this?
+## What you built
+Built review analytics dashboard.
+Used Playwright to scrape amazon reviews.
+Stored reviews in PostgreSQL using prisma.
+Built REST APIs for fetching reviews.
+Dashboard displays total reviews, average rating, rating distribution, and recent reviews.
+Prevented duplicate reviews using hashing.
 
-# AI tools used
-Which AI tools did you use, and for which parts of the work? what models did you use?
 
-# Representative prompts
-Share 3–5 of your most useful prompts, and briefly explain what each one accomplished.
+## Tools & tech stack
+Next.js
+TypeScript
+PostgreSQL
+Prisma ORM
+Playwright
+Tailwind CSS
+Git & GitHub
 
-# Catching AI mistakes
-Where did AI get something wrong, and how did you catch and correct it?
 
-# AI reliance & cost (optional)
-Roughly how heavily did you rely on AI? How many tokens did you spend? If you used the API directly and tracked token usage or cost, share it here.
+## AI tools used
+ChatGPT - flow of the project
+Claude - for scrapper, playwright authentication
+
+
+## Representative prompts
+
+can I scrape Amazon reviews using Playwright?
+why is Prisma giving a unique constraint error?
+how do I configure Playwright to use a persistent browser profile?
+why isn't my fetch route updating the dashboard after scraping?
+
+
+## Catching AI mistakes
+AI suggested code that didn't match my Prisma schema, so I updated it to use my actual model.
+AI assumed the scraper accepted parameters, but my implementation did not.
+AI generated code that compiled but didn't work correctly with my project structure.
+
+## AI reliance & cost (optional)
+
