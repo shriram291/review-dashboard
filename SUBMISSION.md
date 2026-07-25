@@ -1,5 +1,11 @@
 **Note: this file must be entirely hand-typed by you. Do not generate or edit it with any AI tool. Any SUBMISSION.md containing AI-generated content will be voided.**
 
+I divided the work phase wise. And I have mentioned eveything thing below on what has done in each phase.
+
+Phase1: 
+1. I have done the scaffolding. I have setup nextjs app router and installed shadcn. Added libraries phase-by-phase so every entry in package.json maps to a feature. 
+
+
 # Assumptions
 What assumptions did you make about the task, if any?
 
