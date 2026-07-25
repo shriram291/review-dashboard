@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ReviewsDashboard } from "@/components/reviews-dashboard";
 
 export default function Home() {
@@ -10,7 +11,10 @@ export default function Home() {
         </p>
       </header>
 
-      <ReviewsDashboard />
+      {/* useSearchParams (in ReviewsDashboard) requires a Suspense boundary. */}
+      <Suspense>
+        <ReviewsDashboard />
+      </Suspense>
     </main>
   );
 }

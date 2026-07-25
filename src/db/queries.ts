@@ -72,6 +72,31 @@ export async function countReviews(db: Database, q: ReviewsQuery): Promise<numbe
   return row?.count ?? 0;
 }
 
+export interface Facets {
+  products: { id: number; title: string }[];
+  countries: string[];
+  sources: string[];
+}
+
+/** Distinct values for the filter dropdowns — reflects real data, not a hardcode. */
+export async function getFacets(db: Database): Promise<Facets> {
+  const [productRows, countryRows, sourceRows] = await Promise.all([
+    db.select({ id: products.id, title: products.title }).from(products).orderBy(asc(products.title)),
+    db
+      .selectDistinct({ country: reviews.country })
+      .from(reviews)
+      .where(sql`${reviews.country} IS NOT NULL`)
+      .orderBy(asc(reviews.country)),
+    db.selectDistinct({ source: reviews.source }).from(reviews).orderBy(asc(reviews.source)),
+  ]);
+
+  return {
+    products: productRows,
+    countries: countryRows.map((r) => r.country).filter((c): c is string => c !== null),
+    sources: sourceRows.map((r) => r.source),
+  };
+}
+
 /** Most recent ingest run, for the dashboard's "last refreshed" indicator. */
 export async function getLatestRun(db: Database) {
   const [row] = await db

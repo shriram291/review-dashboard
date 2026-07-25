@@ -1,0 +1,37 @@
+# Scheduled ingest — pulls new reviews once a day.
+#
+# This is the "scheduled job" stretch goal. It calls the deployed app's
+# POST /api/ingest, so it needs no database access from CI. The endpoint is
+# idempotent (ON CONFLICT upsert), so running it repeatedly is safe.
+#
+# Required repository secrets:
+#   APP_URL       e.g. https://review-dash.example.com
+#   INGEST_TOKEN  same value as the app's INGEST_TOKEN env var
+#
+# Local alternatives to this workflow (same effect, using the CLI):
+#   Linux/macOS cron:   0 2 * * *  cd /path/to/app && npm run ingest
+#   Windows Task Scheduler: run `npm run ingest` in the project directory daily
+#   (both use SCRAPE_MODE + DATABASE_URL from the environment / .env)
+
+name: Scheduled ingest
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # 02:00 UTC daily
+  workflow_dispatch: {} # allow manual runs from the Actions tab
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger ingest
+        run: |
+          status=$(curl -sS -o /tmp/body -w "%{http_code}" \
+            -X POST "$APP_URL/api/ingest" \
+            -H "Authorization: Bearer $INGEST_TOKEN")
+          echo "HTTP $status"; cat /tmp/body
+          # 200 = success, 207 = partial (some products failed) — both acceptable.
+          if [ "$status" != "200" ] && [ "$status" != "207" ]; then exit 1; fi
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
