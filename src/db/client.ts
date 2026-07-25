@@ -1,29 +1,23 @@
 /**
- * The database client used by the app (route handlers, server code).
+ * The database client used by the APP (route handlers, server components).
  *
- * Server-only, and uses the validated `env` so a bad DATABASE_URL fails at
- * startup with a clear message rather than deep inside a query.
+ * Marked `server-only` so it can never be pulled into a client bundle, and uses
+ * the validated `env` so a bad DATABASE_URL fails at startup. The CLI does NOT
+ * use this module (server-only throws under tsx) — it builds its own db via
+ * createDb(). Both share the same underlying factory and type.
  *
- * A single pool is cached across hot-reloads in development — without this,
- * Next's dev server would open a new pool on every reload and exhaust Postgres
- * connections.
+ * A single pool is cached across dev hot-reloads; without this, Next's dev
+ * server would open a new pool on every reload and exhaust Postgres connections.
  */
 import "server-only";
-import { Pool } from "pg";
-import { drizzle } from "drizzle-orm/node-postgres";
 import { env } from "@/lib/env";
+import { createDb, type Database } from "./create";
 import * as schema from "./schema";
 
-const globalForDb = globalThis as unknown as { pool?: Pool };
+const globalForDb = globalThis as unknown as { db?: Database };
 
-const pool =
-  globalForDb.pool ??
-  new Pool({
-    connectionString: env.DATABASE_URL,
-    max: 10,
-  });
+export const db = globalForDb.db ?? createDb(env.DATABASE_URL);
 
-if (env.NODE_ENV !== "production") globalForDb.pool = pool;
+if (env.NODE_ENV !== "production") globalForDb.db = db;
 
-export const db = drizzle(pool, { schema });
 export { schema };
